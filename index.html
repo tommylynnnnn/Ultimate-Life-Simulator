@@ -1,124 +1,112 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Life Simulator</title>
 
 <style>
+
+/* GENERAL */
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: #f1f3f9;
+    background: #eeeeee;
     font-family: Arial, sans-serif;
-    color: #263044;
+    color: #333333;
 }
 
 header {
-    background: #5145a5;
-    color: white;
-    padding: 22px;
+    background: white;
+    padding: 15px;
     text-align: center;
+    border-bottom: 1px solid #dddddd;
 }
 
 header h1 {
     margin: 0;
-    font-size: 28px;
+    font-size: 25px;
+}
+
+header p {
+    margin: 5px 0 0;
+    color: #777777;
+    font-size: 13px;
 }
 
 .container {
-    max-width: 850px;
-    margin: 25px auto;
-    padding: 15px;
+    max-width: 750px;
+    margin: 15px auto;
+    padding: 10px;
 }
 
 .card {
     background: white;
-    border-radius: 15px;
-    padding: 22px;
-    margin-bottom: 18px;
-    box-shadow: 0 3px 12px #0000000c;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
 }
 
 h2 {
+    font-size: 17px;
     margin-top: 0;
-    font-size: 19px;
 }
+
+/* INPUTS */
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    margin: 7px 0 14px;
+}
+
+/* BUTTONS */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* CHARACTER */
 
 .character {
     display: flex;
     align-items: center;
-    gap: 20px;
-}
-
-.avatar {
-    background: #eeeaff;
-    width: 95px;
-    height: 95px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 55px;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     gap: 15px;
 }
 
-.stat {
-    margin-bottom: 5px;
-}
-
-.stat-top {
+.avatar {
+    width: 75px;
+    height: 75px;
+    background: #f0f0f0;
+    border-radius: 12px;
     display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    margin-bottom: 6px;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
 }
 
-.bar {
-    height: 9px;
-    background: #e9eaf0;
-    border-radius: 20px;
-    overflow: hidden;
+/* LIFE EVENTS */
+
+.event-card {
+    min-height: 150px;
 }
 
-.fill {
-    height: 100%;
-    border-radius: 20px;
-    transition: width .3s;
-}
-
-button {
-    background: #6556c7;
-    color: white;
-    border: none;
-    padding: 12px 17px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 14px;
-    margin: 4px;
-}
-
-button:hover {
-    background: #4d409e;
-}
-
-button.secondary {
-    background: #e9e7f8;
-    color: #5145a5;
-}
-
-button:disabled {
-    opacity: .45;
-    cursor: not-allowed;
+#event {
+    line-height: 1.5;
+    margin-bottom: 12px;
 }
 
 .choices {
@@ -128,65 +116,126 @@ button:disabled {
 }
 
 .choices button {
-    margin: 0;
-    background: #f0effb;
-    color: #5145a5;
+    background: #eeeeee;
+    color: #333333;
     text-align: left;
 }
 
 .choices button:hover {
-    background: #dedaf7;
+    background: #dddddd;
 }
 
-.event {
-    background: #f7f6ff;
-    padding: 18px;
-    border-radius: 12px;
-    line-height: 1.6;
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
 }
 
-.money {
-    font-size: 25px;
+.stat {
+    background: #f5f5f5;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.stat-top {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.bar {
+    height: 7px;
+    background: #dddddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 7px;
+}
+
+.fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* AGE BUTTON */
+
+.age-button {
+    width: 100%;
+    padding: 19px;
+    background: #4caf50;
+    color: white;
+    border-radius: 10px;
+    font-size: 20px;
     font-weight: bold;
-    color: #229b68;
+    margin-bottom: 10px;
 }
+
+.age-button:hover {
+    background: #43a047;
+}
+
+/* TABS */
+
+.tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.tabs button {
+    background: #f1f1f1;
+    color: #333333;
+    border: 1px solid #dddddd;
+    padding: 12px 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tabs button:hover {
+    background: #e5e5e5;
+}
+
+#tabContent {
+    padding: 12px;
+    margin-top: 10px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    min-height: 60px;
+}
+
+/* HISTORY */
 
 .log {
-    max-height: 220px;
+    max-height: 200px;
     overflow-y: auto;
     font-size: 13px;
-    line-height: 1.7;
 }
 
 .log-entry {
-    border-bottom: 1px solid #eee;
     padding: 7px 0;
-}
-
-input, select {
-    padding: 11px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    width: 100%;
-    margin: 7px 0 14px;
+    border-bottom: 1px solid #eeeeee;
 }
 
 .hidden {
     display: none;
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #888;
-    font-size: 12px;
+/* MOBILE */
+
+@media (max-width: 500px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tabs button {
+        font-size: 11px;
+    }
+
 }
 
-@media(max-width: 550px) {
-    .stats, .choices {
-        grid-template-columns: 1fr;
-    }
-}
 </style>
 </head>
 
@@ -199,76 +248,130 @@ footer {
 
 <div class="container">
 
-<!-- CHARACTER CREATION -->
+    <!-- CHARACTER CREATION -->
 
-<div class="card" id="creation">
-    <h2>✨ Create Your Character</h2>
+    <div class="card" id="creation">
 
-    <label>Name</label>
-    <input id="nameInput" placeholder="Enter your name">
+        <h2>✨ Create Your Character</h2>
 
-    <label>Gender</label>
-    <select id="genderInput">
-        <option value="Male">Male</option>
-        <option value="Female">Female</option>
-        <option value="Non-binary">Non-binary</option>
-    </select>
+        <label>Name</label>
+        <input id="nameInput" placeholder="Enter your name">
 
-    <button onclick="createCharacter()">Begin Your Life →</button>
-</div>
+        <label>Gender</label>
+        <select id="genderInput">
+            <option>Male</option>
+            <option>Female</option>
+            <option>Non-binary</option>
+        </select>
 
-<!-- GAME -->
+        <button onclick="createCharacter()">
+            Begin Your Life →
+        </button>
 
-<div id="game" class="hidden">
+    </div>
 
-    <div class="card">
-        <div class="character">
+    <!-- GAME -->
+
+    <div id="game" class="hidden">
+
+        <!-- PROFILE -->
+
+        <div class="card character">
+
             <div class="avatar" id="avatar">👶</div>
+
             <div>
                 <h2 id="characterName"></h2>
                 <p id="characterInfo"></p>
-                <p id="occupation">Unemployed</p>
+                <p id="occupation"></p>
             </div>
+
         </div>
-    </div>
 
-    <div class="card">
-        <h2>📊 Your Statistics</h2>
-        <div class="stats" id="stats"></div>
-    </div>
+        <!-- LIFE EVENTS -->
 
-    <div class="card">
-        <h2>💰 Finances</h2>
-        <div class="money" id="money">$0</div>
-        <p id="financialInfo">Your financial situation.</p>
-    </div>
+        <div class="card event-card">
 
-    <div class="card">
-        <h2>📰 What's Happening?</h2>
-        <div class="event" id="event">
-            Welcome to your new life!
+            <h2>📰 Life Events</h2>
+
+            <div id="event">
+                Welcome to your new life!
+            </div>
+
+            <div id="choices" class="choices"></div>
+
         </div>
-        <div id="choices" class="choices" style="margin-top:15px"></div>
-    </div>
 
-    <div class="card">
-        <h2>📅 Life Management</h2>
-        <button onclick="ageUp()">🎂 Age Up</button>
-        <button class="secondary" onclick="saveGame()">💾 Save Game</button>
-        <button class="secondary" onclick="loadGame()">📂 Load Game</button>
-    </div>
+        <!-- STATISTICS -->
 
-    <div class="card">
-        <h2>📖 Life History</h2>
-        <div class="log" id="history"></div>
+        <div class="card">
+
+            <h2>📊 Your Statistics</h2>
+
+            <div class="stats" id="stats"></div>
+
+        </div>
+
+        <!-- AGE UP -->
+
+        <button class="age-button" onclick="ageUp()">
+            🎂 AGE UP
+        </button>
+
+        <!-- TABS -->
+
+        <div class="card">
+
+            <h2>🌎 Your Life</h2>
+
+            <div class="tabs">
+
+                <button onclick="openTab('activities')">
+                    🎯 Activities
+                </button>
+
+                <button onclick="openTab('work')">
+                    💼 Work
+                </button>
+
+                <button onclick="openTab('school')">
+                    🎓 School
+                </button>
+
+                <button onclick="openTab('shopping')">
+                    🛍️ Shopping
+                </button>
+
+            </div>
+
+            <div id="tabContent">
+                Select a category to explore!
+            </div>
+
+        </div>
+
+        <!-- SAVE -->
+
+        <div class="card">
+
+            <button onclick="saveGame()">💾 Save Game</button>
+            <button onclick="loadGame()">📂 Load Game</button>
+
+        </div>
+
+        <!-- HISTORY -->
+
+        <div class="card">
+
+            <h2>📖 Life History</h2>
+
+            <div class="log" id="history"></div>
+
+        </div>
+
     </div>
 
 </div>
-</div>
-
-<footer>
-    Life Simulator · A world of possibilities
-</footer>
 
 <script>
 
@@ -276,39 +379,42 @@ footer {
 
 let player = null;
 
-const names = [
-    "Alex", "Jamie", "Taylor", "Morgan",
-    "Charlotte", "Oliver", "Sophia",
-    "William", "Emily", "James",
-    "Avery", "Jordan", "Isabella"
-];
-
 function random(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
+
+// CREATE CHARACTER
 
 function createCharacter() {
 
     let name = document.getElementById("nameInput").value.trim();
 
     if (!name) {
-        name = names[random(0, names.length - 1)];
+        name = "Alex";
     }
 
     player = {
+
         name: name,
         gender: document.getElementById("genderInput").value,
         age: 0,
+
         health: random(65, 100),
         happiness: random(50, 100),
         intelligence: random(30, 90),
         looks: random(30, 100),
+
         money: 0,
+
         job: "Unemployed",
         salary: 0,
+
         education: "None",
+
         alive: true,
+
         history: []
+
     };
 
     document.getElementById("creation").classList.add("hidden");
@@ -317,10 +423,12 @@ function createCharacter() {
     addHistory("👶 " + player.name + " was born!");
 
     update();
+
     showEvent("Welcome to the world, " + player.name + "!");
+
 }
 
-// DISPLAY
+// UPDATE INTERFACE
 
 function update() {
 
@@ -334,12 +442,6 @@ function update() {
     document.getElementById("occupation").innerText =
         "💼 " + player.job;
 
-    document.getElementById("money").innerText =
-        "$" + player.money.toLocaleString();
-
-    document.getElementById("financialInfo").innerText =
-        "Annual salary: $" + player.salary.toLocaleString();
-
     let emoji = "👶";
 
     if (player.age >= 3) emoji = "🧒";
@@ -351,24 +453,35 @@ function update() {
     document.getElementById("avatar").innerText = emoji;
 
     const statData = [
-        ["❤️ Health", player.health, "#e75b75"],
+
         ["😊 Happiness", player.happiness, "#e9b443"],
+        ["❤️ Health", player.health, "#e75b75"],
         ["🧠 Intelligence", player.intelligence, "#6386db"],
-        ["✨ Looks", player.looks, "#a678d5"]
+        ["✨ Looks", player.looks, "#a678d5"],
+        ["💰 Money", "$" + player.money.toLocaleString(), null]
+
     ];
 
     document.getElementById("stats").innerHTML =
         statData.map(s => `
+
             <div class="stat">
+
                 <div class="stat-top">
                     <span>${s[0]}</span>
-                    <b>${s[1]}/100</b>
+                    <b>${s[1]}${typeof s[1] === "number" ? "%" : ""}</b>
                 </div>
-                <div class="bar">
-                    <div class="fill"
-                    style="width:${s[1]}%;background:${s[2]}"></div>
-                </div>
+
+                ${s[2] ? `
+                    <div class="bar">
+                        <div class="fill"
+                        style="width:${s[1]}%;background:${s[2]}">
+                        </div>
+                    </div>
+                ` : ""}
+
             </div>
+
         `).join("");
 
     document.getElementById("history").innerHTML =
@@ -378,13 +491,17 @@ function update() {
 
 }
 
-// HISTORY
+// LIFE HISTORY
 
 function addHistory(text) {
-    player.history.unshift("Age " + player.age + ": " + text);
+
+    player.history.unshift(
+        "Age " + player.age + ": " + text
+    );
+
 }
 
-// EVENTS
+// SHOW EVENTS
 
 function showEvent(description, options = []) {
 
@@ -406,17 +523,17 @@ function showEvent(description, options = []) {
 
             update();
 
-            if (player.alive) {
-                choices.innerHTML = "";
-            }
+            choices.innerHTML = "";
+
         };
 
         choices.appendChild(button);
 
     });
+
 }
 
-// RANDOM LIFE EVENTS
+// RANDOM EVENTS
 
 function randomEvent() {
 
@@ -424,7 +541,9 @@ function randomEvent() {
 
         {
             text: "Your parents take you on a family holiday!",
+
             choices: [
+
                 {
                     text: "Enjoy the holiday 🏖️",
                     action: () => {
@@ -432,18 +551,22 @@ function randomEvent() {
                         addHistory("Enjoyed a family holiday.");
                     }
                 },
+
                 {
                     text: "Stay home",
                     action: () => {
                         player.happiness -= 3;
                     }
                 }
+
             ]
         },
 
         {
-            text: "You have the opportunity to make a new friend.",
+            text: "You have an opportunity to make a new friend!",
+
             choices: [
+
                 {
                     text: "Make a friend 🤝",
                     action: () => {
@@ -451,18 +574,22 @@ function randomEvent() {
                         addHistory("Made a new friend.");
                     }
                 },
+
                 {
                     text: "Decline",
                     action: () => {
                         player.happiness -= 2;
                     }
                 }
+
             ]
         },
 
         {
-            text: "You received a small financial gift!",
+            text: "You received a financial gift!",
+
             choices: [
+
                 {
                     text: "Accept $500 💰",
                     action: () => {
@@ -470,38 +597,23 @@ function randomEvent() {
                         addHistory("Received a $500 gift.");
                     }
                 },
+
                 {
                     text: "Donate it",
                     action: () => {
                         player.happiness += 5;
-                        addHistory("Donated a financial gift.");
+                        addHistory("Donated a gift.");
                     }
                 }
-            ]
-        },
 
-        {
-            text: "You had a difficult week.",
-            choices: [
-                {
-                    text: "Take a break",
-                    action: () => {
-                        player.happiness += 8;
-                        player.health += 3;
-                    }
-                },
-                {
-                    text: "Keep working",
-                    action: () => {
-                        player.happiness -= 5;
-                    }
-                }
             ]
         },
 
         {
             text: "You discovered a new hobby!",
+
             choices: [
+
                 {
                     text: "Explore it 🎨",
                     action: () => {
@@ -510,12 +622,14 @@ function randomEvent() {
                         addHistory("Discovered a new hobby.");
                     }
                 },
+
                 {
                     text: "Ignore it",
                     action: () => {
                         player.happiness -= 2;
                     }
                 }
+
             ]
         }
 
@@ -524,6 +638,7 @@ function randomEvent() {
     const event = events[random(0, events.length - 1)];
 
     showEvent(event.text, event.choices);
+
 }
 
 // AGEING
@@ -539,33 +654,43 @@ function ageUp() {
     player.intelligence += random(-1, 3);
     player.looks += random(-2, 2);
 
+    // Keep statistics between 0 and 100
+
     player.health = Math.max(0, Math.min(100, player.health));
     player.happiness = Math.max(0, Math.min(100, player.happiness));
     player.intelligence = Math.max(0, Math.min(100, player.intelligence));
     player.looks = Math.max(0, Math.min(100, player.looks));
 
-    // Income
+    // Earn salary
 
     player.money += player.salary;
 
-    // Education
+    // School
 
     if (player.age === 5) {
+
         player.education = "Elementary School";
+
         addHistory("Started elementary school.");
+
         showEvent("🎒 You started elementary school!");
+
     }
 
     else if (player.age === 14) {
+
         player.education = "High School";
+
         addHistory("Started high school.");
+
         showEvent("🏫 You started high school!");
+
     }
 
     else if (player.age === 18) {
 
         showEvent(
-            "🎓 You graduated from high school! What next?",
+            "🎓 You graduated high school! What will you do?",
             [
                 {
                     text: "Attend University",
@@ -601,59 +726,84 @@ function ageUp() {
 
         addHistory("Graduated from university.");
 
-        showEvent("🎓 Congratulations! You graduated from university.");
+        showEvent("🎓 Congratulations! You graduated from university!");
 
     }
 
-    // Random events
-
     else if (Math.random() < 0.65) {
+
         randomEvent();
+
     }
 
     else {
+
         showEvent("Another year has passed. What will you do next?");
+
     }
 
-    // Job opportunities
-
-    if (player.age >= 18 && player.salary === 0) {
-        player.job = "Unemployed";
-    }
-
-    // Expenses
+    // Living expenses
 
     if (player.age >= 18) {
         player.money -= 3000;
     }
 
-    // Clamp money
     player.money = Math.max(0, player.money);
-
-    // Age-related history
 
     addHistory("Turned " + player.age + " years old.");
 
-    // End of life
-
     if (player.age >= 100) {
+
         player.alive = false;
-        showEvent("🏁 " + player.name + " reached the age of 100. Your life has ended!");
+
+        showEvent("🏁 " + player.name + " reached age 100. Your life has ended!");
+
     }
 
     update();
+
 }
 
-// SAVING
+// TABS
+
+function openTab(tab) {
+
+    const content = document.getElementById("tabContent");
+
+    if (tab === "activities") {
+        content.innerText = "🎯 Activities: Explore hobbies, read books and more!";
+    }
+
+    else if (tab === "work") {
+        content.innerText = "💼 Work: Find jobs and manage your career!";
+    }
+
+    else if (tab === "school") {
+        content.innerText = "🎓 School: Study and pursue education!";
+    }
+
+    else if (tab === "shopping") {
+        content.innerText = "🛍️ Shopping: Browse clothes, vehicles and properties!";
+    }
+
+}
+
+// SAVE GAME
 
 function saveGame() {
 
     if (!player) return;
 
-    localStorage.setItem("lifeSimulatorSave", JSON.stringify(player));
+    localStorage.setItem(
+        "lifeSimulatorSave",
+        JSON.stringify(player)
+    );
 
-    alert("Game saved successfully!");
+    alert("Game saved!");
+
 }
+
+// LOAD GAME
 
 function loadGame() {
 
